@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>더키즈랩 당진점 · 조회용 대시보드</title>
+<style>
+:root{
+  --bg:#f5f3ed;
+  --card:#ffffff;
+  --soft:#faf8f4;
+  --ink:#1e293b;
+  --muted:#64748b;
+  --line:#e6e1d6;
+  --brand:#1f7a5c;
+  --brand-soft:#e8f5ef;
+  --amber:#f59e0b;
+  --amber-soft:#fff7e6;
+  --amber-ink:#b45309;
+  --cell-open:#efede7;
+  --cell-off:#f8f6f1;
+  --naver-bg:#e0f2fe;
+  --naver-ink:#0369a1;
+  --shadow:0 4px 14px rgba(30,41,59,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif;
+  -webkit-text-size-adjust:100%;}
+.app{max-width:900px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);}
+@media (min-width:940px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line);}}
+
+/* header */
+.hdr{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 14px 10px;display:flex;flex-direction:column;gap:9px;}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:9px;}
+.brand-badge{width:36px;height:36px;border-radius:11px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 3px 8px rgba(31,122,92,.25);flex:0 0 auto;}
+.brand-name{font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-.02em;}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:1px;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;white-space:nowrap;}
+.badge.ro{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(31,122,92,.3);}
+.badge.upd{background:#fff;color:var(--ink);border:1px solid var(--line);}
+.notice{background:var(--amber-soft);border:1px solid #fde68a;border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.5;color:#78350f;font-weight:600;}
+.notice b{color:#92400e;}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  background:rgba(245,243,237,.94);backdrop-filter:blur(8px);padding:9px 14px 8px;border-bottom:1px solid var(--line);}
+.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:13px;padding:10px 6px;font-size:13.5px;font-weight:800;
+  font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;white-space:nowrap;}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 9px rgba(31,122,92,.24);}
+.tab .ti{font-size:15px;}
+
+.main{flex:1 1 auto;padding:13px 14px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px;}
+.panel{display:none;flex-direction:column;gap:13px;}
+#main.ready .panel.on{display:flex;}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#1f7a5c 0%,#2b9370 100%);color:#fff;border-radius:22px;padding:15px 17px;box-shadow:0 8px 20px rgba(31,122,92,.22);display:flex;flex-direction:column;gap:12px;}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.hero-date{font-size:12.5px;opacity:.9;font-weight:700;}
+.hero-h{font-size:20px;font-weight:800;margin-top:3px;letter-spacing:-.02em;line-height:1.25;}
+.hero-chip{background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.hstat{background:rgba(255,255,255,.14);border-radius:14px;padding:9px 10px;min-width:0;}
+.hstat-l{font-size:10.5px;opacity:.9;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hstat-v{font-size:18px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hstat-s{font-size:10.5px;opacity:.88;margin-top:1px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);min-width:0;}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.card-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;}
+.card-sub{font-size:12px;color:var(--muted);font-weight:600;}
+
+/* revenue boxes */
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.rev-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;min-width:0;}
+.rev-box.cur{background:var(--brand-soft);border-color:rgba(31,122,92,.35);}
+.rev-lbl{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rev-box.cur .rev-lbl{color:var(--brand);}
+.rev-val{font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em;}
+@media (max-width:400px){.rev-val{font-size:15px;}}
+.rev-cnt{font-size:11px;color:var(--muted);}
+.rev-box.cur .rev-cnt{color:var(--brand);font-weight:700;}
+
+/* chart */
+.chart-wrap{overflow-x:auto;padding-bottom:4px;min-width:0;}
+.chart-bars{display:flex;align-items:flex-end;gap:4px;min-height:185px;padding:18px 2px 6px;border-bottom:1px solid var(--line);}
+.cbar-col{flex:1 1 0;min-width:0;max-width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:0;padding:0;font-family:inherit;color:inherit;}
+.cbar-amt{font-size:9px;font-weight:800;color:var(--ink);white-space:nowrap;}
+.cbar-track{width:100%;height:106px;display:flex;align-items:flex-end;justify-content:center;}
+.cbar-fill{width:70%;max-width:30px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#74c6a8 0%,#4ca988 100%);transition:height .25s ease;min-height:8px;}
+@media (min-width:560px){.chart-bars{gap:10px;}.cbar-amt,.cbar-lbl{font-size:11px;}.cbar-cnt{font-size:10.5px;}}
+.cbar-col.cur .cbar-fill{background:linear-gradient(180deg,#2b9370 0%,#1f7a5c 100%);box-shadow:0 4px 10px rgba(31,122,92,.25);}
+.cbar-col.fut .cbar-fill{background:linear-gradient(180deg,#fcd34d 0%,#f59e0b 100%);}
+.cbar-col.hist .cbar-fill{background:linear-gradient(180deg,#b9d3c6 0%,#95b3a3 100%);}
+.cbar-col.hist .cbar-lbl{color:var(--muted);}
+.cbar-lbl{font-size:9px;font-weight:800;color:var(--ink);white-space:nowrap;}
+.cbar-cnt{font-size:8.5px;color:var(--muted);white-space:nowrap;}
+.chart-summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;color:var(--muted);font-weight:600;}
+.chart-summary strong{color:var(--brand);}
+.foot-note{font-size:11px;color:var(--muted);line-height:1.55;padding-top:8px;}
+
+/* day list (우리 매장 일자별) */
+.day-list{display:flex;flex-direction:column;gap:8px;}
+.day-row{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:9px 11px;}
+.day-row.today{background:var(--brand-soft);border-color:rgba(31,122,92,.3);}
+.day-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.day-date{font-size:13px;font-weight:800;min-width:74px;}
+.day-row.today .day-date{color:var(--brand);}
+.day-info{font-size:12.5px;font-weight:700;color:var(--ink);}
+.day-pct{margin-left:auto;font-size:13px;font-weight:800;color:var(--brand);white-space:nowrap;}
+.day-strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;margin-top:7px;}
+.day-cell{height:10px;border-radius:3px;background:var(--cell-open);}
+.day-cell.closed{background:var(--brand);}
+.day-cell.off{background:var(--cell-off);border:1px dashed var(--line);}
+.day-empty{font-size:12.5px;color:var(--muted);padding:6px 2px;}
+
+/* chips */
+.chip-row{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 5px;min-width:0;scrollbar-width:thin;}
+.dchip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:36px;}
+.dchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 8px rgba(31,122,92,.22);}
+.dchip.more{background:var(--brand-soft);border-color:rgba(31,122,92,.3);color:var(--brand);}
+.dchip .hol{color:#b45309;font-weight:800;}
+.dchip.on .hol{color:#fde68a;}
+
+/* timeline heatmap */
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 0 8px;}
+.lg{display:inline-flex;align-items:center;gap:5px;}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid transparent;}
+.lg .sw-ours{background:var(--brand);}
+.lg .sw-amber{background:var(--amber);}
+.lg .sw-open{background:var(--cell-open);border-color:var(--line);}
+.lg .sw-off{background:var(--cell-off);border:1px dashed #cbd5e1;}
+.tl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;padding-bottom:2px;}
+.tl-inner{min-width:560px;}
+.tl-grid{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;column-gap:7px;align-items:center;}
+.tl-head{margin-bottom:4px;}
+.tl-hlabel{font-size:11px;font-weight:800;color:var(--muted);padding-left:4px;}
+.tl-hocc{font-size:11px;font-weight:800;color:var(--muted);text-align:right;padding-right:4px;}
+.tl-hour-cells{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;font-size:10px;font-weight:700;color:var(--muted);text-align:left;}
+.tl-hour-cells span{grid-column:span 2;padding-left:1px;}
+.tl-row{padding:5px 4px;border-radius:10px;margin-bottom:3px;}
+.tl-row.ours{background:var(--brand-soft);}
+.tl-name{min-width:0;}
+.tl-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;}
+.tl-sub{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;}
+.tl-cells{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;}
+.tl-cell{height:17px;border-radius:3px;background:var(--cell-open);}
+.tl-cell.closed{background:var(--amber);}
+.tl-cell.oursclosed{background:var(--brand);}
+.tl-cell.off{background:var(--cell-off);border:1px dashed var(--line);}
+.tl-occ{text-align:right;font-size:13.5px;font-weight:800;padding-right:4px;white-space:nowrap;}
+.tl-row.ours .tl-occ{color:var(--brand);}
+.tl-occ.na{color:var(--muted);}
+
+/* compare table */
+.cmp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;}
+.cmp-tbl{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+.cmp-tbl th{background:#f5f2ea;color:var(--muted);font-weight:800;font-size:11px;text-align:left;padding:8px;white-space:nowrap;}
+.cmp-tbl th:first-child{border-radius:10px 0 0 10px;}
+.cmp-tbl th:last-child{border-radius:0 10px 10px 0;}
+.cmp-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.cmp-tbl tr.ours td{background:var(--brand-soft);font-weight:800;}
+.cmp-tbl tr.ours td:first-child{color:var(--brand);border-radius:10px 0 0 10px;}
+.cmp-tbl tr.ours td:last-child{border-radius:0 10px 10px 0;}
+.cmp-tbl .num{white-space:nowrap;}
+.cmp-tbl .cp-txt{color:var(--amber-ink);font-weight:700;}
+.cmp-tbl .cp-area{color:var(--muted);font-size:11px;}
+.cmp-tbl .emp{color:var(--muted);}
+
+/* 7-day bars */
+.bars7{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 0 2px;align-items:flex-end;min-width:0;}
+.b7col{flex:1 1 0;min-width:38px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font-family:inherit;color:inherit;cursor:pointer;}
+.b7-vals{font-size:9.5px;font-weight:800;color:var(--ink);white-space:nowrap;}
+@media (min-width:560px){.b7-vals{font-size:11px;}.b7-lbl{font-size:12px;}.bars7{gap:8px;}}
+.b7-pair{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:96px;border-bottom:1px solid var(--line);width:100%;padding-bottom:1px;}
+.b7-bar{width:16px;border-radius:5px 5px 2px 2px;min-height:4px;}
+.b7-bar.ours{background:linear-gradient(180deg,#2b9370 0%,#1f7a5c 100%);}
+.b7-bar.comp{background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 100%);}
+.b7-bar.zero{opacity:.35;}
+.b7-lbl{font-size:9.5px;font-weight:800;white-space:nowrap;}
+.b7-col.on .b7-lbl{color:var(--brand);}
+.b7-dow{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap;}
+
+/* monthly */
+.note-box{background:var(--amber-soft);border:1px solid #fde68a;border-radius:12px;padding:9px 11px;font-size:11.5px;color:#92400e;line-height:1.55;font-weight:600;margin-bottom:10px;}
+.mstat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:11px;}
+.mstat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;}
+.mstat.cur{background:var(--brand-soft);border-color:rgba(31,122,92,.3);}
+.mstat-l{font-size:10.5px;color:var(--muted);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mstat.cur .mstat-l{color:var(--brand);}
+.mstat-v{font-size:17px;font-weight:800;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em;}
+.mstat-s{font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.3;}
+.mroom-list{display:flex;flex-direction:column;gap:7px;}
+.mroom{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;}
+.mroom.ours{background:var(--brand-soft);border-color:rgba(31,122,92,.3);}
+.mroom.off{background:#f8f7f4;border-style:dashed;}
+.mroom-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.mroom-name{font-size:13.5px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mroom.ours .mroom-name{color:var(--brand);}
+.mroom.off .mroom-name{color:var(--muted);}
+.mroom-area{font-size:10.5px;color:var(--muted);font-weight:600;margin-left:4px;}
+.mroom-pct{font-size:19px;font-weight:800;line-height:1.1;white-space:nowrap;letter-spacing:-.02em;}
+.mroom-pct.na{color:var(--muted);font-size:15px;}
+.mroom-badges{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;flex-wrap:wrap;}
+.mbadge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;}
+.mbadge.two{background:#fff;color:var(--brand);border:1px solid rgba(31,122,92,.3);}
+.mbadge.fc{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #fde68a;}
+.mbadge.fin{background:var(--naver-bg);color:var(--naver-ink);border:1px solid #bae6fd;}
+.mbadge.off{background:#eceef1;color:#475569;border:1px solid #cbd5e1;}
+.mroom-rev{font-size:13px;font-weight:800;white-space:nowrap;}
+.mroom-rev .cp-area{font-weight:600;color:var(--muted);font-size:11px;}
+.mroom-sub{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
+
+/* 업체별 월별 비교 막대그래프 */
+.seg{display:inline-flex;background:#f1efe8;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:32px;}
+.seg-btn.on{background:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(31,122,92,.25);}
+.bc-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);font-weight:700;margin:0 0 10px;}
+.bc-rows{display:flex;flex-direction:column;gap:9px;}
+.bc-row{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.bc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;}
+.bc-name{font-size:12.5px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bc-row.ours .bc-name{color:var(--brand);}
+.bc-area{font-size:10.5px;color:var(--muted);font-weight:600;margin-left:5px;}
+.bc-val{white-space:nowrap;font-size:12.5px;font-weight:800;flex:0 0 auto;}
+.bc-val small{font-size:10.5px;color:var(--muted);font-weight:700;margin-left:5px;}
+.bc-track{height:15px;border-radius:5px;background:var(--cell-open);overflow:hidden;display:flex;align-items:center;}
+.bc-fill{height:100%;border-radius:5px;min-width:3px;background:linear-gradient(90deg,#fbbf24 0%,#f59e0b 100%);}
+.bc-row.ours .bc-fill{background:linear-gradient(90deg,#2b9370 0%,#1f7a5c 100%);}
+.bc-track.off{background:var(--cell-off);border:1px dashed #cbd5e1;color:#64748b;font-size:11px;font-weight:800;padding:0 8px;}
+.bc-row.off .bc-name{color:var(--muted);}
+.bc-row.off .bc-val b{color:var(--muted);}
+.bc-note{font-size:11px;color:var(--muted);line-height:1.55;padding-top:9px;}
+
+/* footer & toast */
+.foot{padding:4px 14px calc(18px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted);line-height:1.6;}
+.foot b{color:#475569;}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:#1e293b;color:#fff;font-size:12.5px;font-weight:700;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:all .2s;max-width:calc(100vw - 40px);text-align:center;z-index:50;box-shadow:0 8px 22px rgba(15,23,42,.3);}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.err-box{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;font-weight:600;}
+.loading{font-size:13px;color:var(--muted);text-align:center;padding:26px 10px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🏪</div>
+        <div>
+          <div class="brand-name">더키즈랩 당진점</div>
+          <div class="brand-sub">조회 전용 웹 대시보드 · 당진 경쟁 5곳(6룸) 비교</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge ro">조회 전용</span>
+        <span class="badge upd" id="updatedBadge">마지막 갱신 —</span>
+      </div>
+    </div>
+    <div class="notice">🔒 이 화면은 <b>조회 전용</b>이야. <b>예약 차단·IoT 제어는 피클 미니앱에서</b> 해줘. 고객 개인정보(성명·연락처·메모)는 포함하지 않아.</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="대시보드 탭">
+    <button class="tab on" data-tab="home" role="tab" aria-selected="true"><span class="ti">📒</span>매장 요약</button>
+    <button class="tab" data-tab="comp" role="tab" aria-selected="false"><span class="ti">📊</span>경쟁 비교</button>
+    <button class="tab" data-tab="monthly" role="tab" aria-selected="false"><span class="ti">📈</span>월별 실적</button>
+  </nav>
+
+  <main class="main" id="main">
+    <div class="loading" id="loadingBox">데이터를 불러오는 중이야…</div>
+
+    <section class="panel on" id="panel-home" role="tabpanel">
+      <div class="hero" id="homeHero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-date" id="homeHeroDate">—</div>
+            <div class="hero-h" id="homeHeroTitle">이번 달 매출</div>
+          </div>
+          <span class="hero-chip" id="homeHeroChip">—</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-l">이번 달 결제</div><div class="hstat-v" id="homeCurCnt">–</div><div class="hstat-s" id="homeCurCntSub">–</div></div>
+          <div class="hstat"><div class="hstat-l">이번 달 가동률</div><div class="hstat-v" id="homeCurOcc">–</div><div class="hstat-s" id="homeCurOccSub">–</div></div>
+          <div class="hstat"><div class="hstat-l">오늘 예약</div><div class="hstat-v" id="homeToday">–</div><div class="hstat-s" id="homeTodaySub">–</div></div>
+        </div>
+      </div>
+      <div class="rev-grid" id="revGrid"></div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">📊 역대 월별 매출</div><div class="card-sub" id="chartTotalSub"></div></div>
+        <div class="chart-wrap"><div class="chart-bars" id="revChartBars"></div></div>
+        <div class="chart-summary" id="revChartSummary"></div>
+        <div class="foot-note">막대를 누르면 그 달 금액·건수를 볼 수 있어. 결제금액이 있는 예약만 집계(2026-03~2027-01). 2027-01은 현재 예약 기준.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">📅 날짜별 예약 현황</div><div class="card-sub">오늘 ~ 이번 달 말 · 건수·매출·마감 슬롯만</div></div>
+        <div id="ourDayList" class="day-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-comp" role="tabpanel">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-date" id="compHeroDate">—</div>
+            <div class="hero-h">우리 매장 vs 당진 경쟁 5곳 예약 현황</div>
+          </div>
+          <span class="hero-chip">09:00 ~ 24:00 · 30분 슬롯</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-l">우리 매장</div><div class="hstat-v" id="compStatOur">–</div><div class="hstat-s" id="compStatOurSub">–</div></div>
+          <div class="hstat"><div class="hstat-l">경쟁 6룸 평균</div><div class="hstat-v" id="compStatAvg">–</div><div class="hstat-s" id="compStatAvgSub">–</div></div>
+          <div class="hstat"><div class="hstat-l">우리 매장 순위</div><div class="hstat-v" id="compStatRank">–</div><div class="hstat-s" id="compStatRankSub">–</div></div>
+        </div>
+      </div>
+      <div class="chip-row" id="compDateChips"></div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">🕒 30분 슬롯 마감 현황</div><div class="card-sub" id="compTimelineSub"></div></div>
+        <div class="legend">
+          <span class="lg"><i class="sw-ours"></i>우리 매장 마감</span>
+          <span class="lg"><i class="sw-amber"></i>경쟁업체 마감 (수동마감 포함)</span>
+          <span class="lg"><i class="sw-open"></i>예약가능</span>
+          <span class="lg"><i class="sw-off"></i>미수집</span>
+        </div>
+        <div class="tl-wrap"><div class="tl-inner">
+          <div class="tl-grid tl-head">
+            <div class="tl-hlabel">업체</div>
+            <div class="tl-hour-cells" id="compHourCells"></div>
+            <div class="tl-hocc">가동률</div>
+          </div>
+          <div id="compTimeline"></div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">💰 요금 · 쿠폰 · 마감 비교</div><div class="card-sub" id="compCostSub"></div></div>
+        <div class="cmp-table-wrap"><table class="cmp-tbl" id="compCostTable"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">📈 향후 7일 가동률</div><div class="card-sub">오늘부터 7일 · 막대를 누르면 그 날짜로 이동</div></div>
+        <div class="legend">
+          <span class="lg"><i class="sw-ours"></i>우리 매장</span>
+          <span class="lg"><i class="sw-amber"></i>경쟁 6룸 평균</span>
+        </div>
+        <div class="bars7" id="compBars7"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-monthly" role="tabpanel">
+      <div class="chip-row" id="monthTabs"></div>
+      <div id="monthlyBody"></div>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <b>출처</b> · 더키즈랩 당진점 매장 관리 미니앱 자동 집계(매일 09:00 · 23:40 KST 수집). 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 네이버 예약 공개 현황(마감 슬롯 × 공개 30분 단가) 기반 추정이라 쿠폰 할인·수동 마감은 미차감. 이 페이지는 조회 전용이며 예약 차단·IoT 제어는 피클 미니앱에서만 할 수 있어.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var D = null;
+  var S = { tab: 'home', compDate: null, month: null, metric: 'pct', showAll: false };
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function num(n){ return Number(n || 0).toLocaleString('ko-KR'); }
+  function fmtWon(n){ return num(n) + '원'; }
+  function man(n){ return Math.round(Number(n || 0) / 10000).toLocaleString('ko-KR') + '만'; }
+  function pct1(p){ return (p === null || p === undefined) ? '—' : (Math.round(Number(p) * 10) / 10).toFixed(1) + '%'; }
+  function pctInt(p){ return (p === null || p === undefined) ? '—' : Math.round(Number(p)) + '%'; }
+  function hoursOf(slots){ var h = Number(slots || 0) / 2; return (h % 1 ? h.toFixed(1) : h) + 'h'; }
+  function dShort(ds){ var p = String(ds).split('-'); return Number(p[1]) + '/' + Number(p[2]); }
+  function dowOf(ds){
+    var p = String(ds).split('-');
+    return ['일','월','화','수','목','금','토'][new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
+  }
+  function addDays(ds, n){
+    var p = String(ds).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n);
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+  }
+  function roomShort(label){
+    return String(label || '').replace('당진수청하우스', '').replace(' 수청점', '').replace('키즈카페', '').replace('키즈룸', '').trim() || String(label || '');
+  }
+  function holShort(ds){
+    var h = (D.meta.holidays || {})[ds];
+    if (!h) return '';
+    return String(h).split(' ')[0].replace('절', '');
+  }
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  // ── 탭 ────────────────────────────────────────────────────────────────
+  function setTab(t){
+    S.tab = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+      var on = b.getAttribute('data-tab') === t;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){
+      p.classList.toggle('on', p.id === 'panel-' + t);
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  // ── 헤더 ──────────────────────────────────────────────────────────────
+  function renderHeader(){
+    $('#updatedBadge').textContent = '조회 전용 · 마지막 갱신 ' + D.meta.generated_kst + ' KST';
+    var lb = $('#loadingBox');
+    if (lb) lb.style.display = 'none';
+  }
+
+  // ── 매장 요약 ─────────────────────────────────────────────────────────
+  function monthOf(ym){ return D.months.filter(function(m){ return m.ym === ym; })[0] || null; }
+
+  function renderHome(){
+    var today = D.meta.today;
+    var curYm = D.meta.current_ym, prevYm = D.meta.prev_ym, nextYm = D.meta.next_ym;
+    var curM = monthOf(curYm), prevM = monthOf(prevYm), nextM = monthOf(nextYm);
+    var curMonthly = D.monthly[curYm] || null;
+    var todayOur = (D.our.daily || {})[today] || { bookings: 0, revenue: 0, closed_slots: 0, total_slots: 30, occupancy_pct: 0 };
+
+    // 히어로
+    $('#homeHeroDate').textContent = Number(today.slice(0,4)) + '년 ' + Number(today.slice(5,7)) + '월 ' + Number(today.slice(8,10)) + '일 (' + D.meta.today_dow + ') 기준';
+    $('#homeHeroTitle').textContent = '이번 달 매출 ' + fmtWon(curM ? curM.revenue : 0);
+    var occ = curMonthly ? curMonthly.our.occupancy_pct : null;
+    $('#homeHeroChip').textContent = '가동률 ' + pct1(occ);
+    $('#homeCurCnt').textContent = (curM ? curM.bookings : 0) + '건';
+    $('#homeCurCntSub').textContent = curYm.replace('-', '.') + ' 결제 기준';
+    $('#homeCurOcc').textContent = pct1(occ);
+    $('#homeCurOccSub').textContent = curMonthly ? (curMonthly.our.closed_slots + ' / ' + curMonthly.our.total_slots + ' 슬롯') : '—';
+    $('#homeToday').textContent = Number(todayOur.bookings || 0) + '건';
+    $('#homeTodaySub').textContent = fmtWon(todayOur.revenue) + ' · ' + pctInt(todayOur.occupancy_pct);
+
+    // 전달/이번달/다음달 매출 카드
+    function box(lbl, m, kindCls, cntLabel){
+      return '<div class="rev-box ' + kindCls + '">' +
+        '<div class="rev-lbl">' + esc(lbl) + '</div>' +
+        '<div class="rev-val">' + fmtWon(m ? m.revenue : 0) + '</div>' +
+        '<div class="rev-cnt">' + cntLabel + ' ' + (m ? m.bookings : 0) + '건</div>' +
+      '</div>';
+    }
+    $('#revGrid').innerHTML =
+      box('전달 수익 (' + Number(prevYm.slice(5,7)) + '월)', prevM, '', '결제') +
+      box('이번달 수익 (' + Number(curYm.slice(5,7)) + '월)', curM, 'cur', '결제') +
+      box('다음달 수익 (' + Number(nextYm.slice(5,7)) + '월)', nextM, '', '예약');
+
+    // 역대 월별 매출 막대그래프
+    var months = D.months || [];
+    var barsEl = $('#revChartBars');
+    if (!months.length){
+      barsEl.innerHTML = '<div class="day-empty" style="width:100%;text-align:center;padding:30px 0;">집계된 매출 데이터가 아직 없어.</div>';
+      $('#revChartSummary').innerHTML = '';
+      $('#chartTotalSub').textContent = '';
+      return;
+    }
+    var maxSum = 1, totalSum = 0, totalCnt = 0, best = months[0];
+    months.forEach(function(m){
+      totalSum += Number(m.revenue || 0);
+      totalCnt += Number(m.bookings || 0);
+      if (Number(m.revenue || 0) > maxSum) maxSum = Number(m.revenue || 0);
+      if (Number(m.revenue || 0) > Number(best.revenue || 0)) best = m;
+    });
+    $('#chartTotalSub').textContent = months.length + '개월 누적 ' + fmtWon(totalSum) + ' · ' + num(totalCnt) + '건';
+    barsEl.innerHTML = months.map(function(m){
+      var v = Number(m.revenue || 0);
+      var h = Math.max(10, Math.round(v / maxSum * 100));
+      var cls = m.status === 'current' ? ' cur' : (m.status === 'future' ? ' fut' : ' hist');
+      var lbl = m.ym.slice(2, 4) + '.' + Number(m.ym.slice(5, 7));
+      return '<button type="button" class="cbar-col' + cls + '" data-ym="' + esc(m.ym) + '" title="' + esc(m.label) + ' ' + esc(fmtWon(v)) + '">' +
+        '<div class="cbar-amt">' + esc(man(v)) + '</div>' +
+        '<div class="cbar-track"><div class="cbar-fill" style="height:' + h + 'px;"></div></div>' +
+        '<div class="cbar-lbl">' + esc(lbl) + '</div>' +
+        '<div class="cbar-cnt">' + esc(num(m.bookings)) + '건</div>' +
+      '</button>';
+    }).join('');
+    var avg = Math.round(totalSum / months.length);
+    $('#revChartSummary').innerHTML = '<span>월평균 <strong>' + esc(fmtWon(avg)) + '</strong></span>' +
+      '<span>최고 <strong>' + esc(best.ym.slice(2, 4) + '.' + Number(best.ym.slice(5, 7)) + '월 (' + fmtWon(best.revenue) + ')') + '</strong></span>';
+
+    // 날짜별 예약 현황 (오늘 ~ 이번 달 말)
+    var dayDates = Object.keys(D.our.daily || {}).filter(function(ds){
+      return ds >= today && ds.slice(0, 7) === curYm;
+    }).sort();
+    var dl = $('#ourDayList');
+    if (!dayDates.length){
+      dl.innerHTML = '<div class="day-empty">이번 달 남은 날짜 데이터가 없어.</div>';
+    } else {
+      dl.innerHTML = dayDates.map(function(ds){
+        var d = D.our.daily[ds];
+        var cells = '';
+        var slots = d.slots || [];
+        for (var i = 0; i < 30; i++){
+          var v = slots[i];
+          if (v === 1) cells += '<div class="day-cell closed"></div>';
+          else if (v === 0) cells += '<div class="day-cell"></div>';
+          else cells += '<div class="day-cell off"></div>';
+        }
+        var hs = holShort(ds);
+        return '<div class="day-row' + (ds === today ? ' today' : '') + '">' +
+          '<div class="day-top"><span class="day-date">' + esc(dShort(ds)) + ' ' + esc(dowOf(ds)) + (hs ? '·' + esc(hs) : '') + '</span>' +
+          '<span class="day-info">' + esc(num(d.bookings)) + '건 · ' + esc(fmtWon(d.revenue)) + ' · 마감 ' + esc(d.closed_slots) + '/' + esc(d.total_slots) + '</span>' +
+          '<span class="day-pct">' + esc(pctInt(d.occupancy_pct)) + '</span></div>' +
+          '<div class="day-strip">' + cells + '</div>' +
+        '</div>';
+      }).join('');
+    }
+  }
+
+  // ── 경쟁 비교 ─────────────────────────────────────────────────────────
+  function compDates(){ return Object.keys(D.comp.daily || {}).sort(); }
+
+  function renderCompChips(){
+    var all = compDates();
+    var base = all.filter(function(d){ return d.slice(0, 7) === D.meta.current_ym; });
+    var extra = all.filter(function(d){ return d.slice(0, 7) !== D.meta.current_ym; });
+    var shown = S.showAll ? base.concat(extra) : base.slice();
+    if (S.compDate && shown.indexOf(S.compDate) < 0) shown.push(S.compDate);
+    var html = shown.map(function(d){
+      var hs = holShort(d);
+      return '<button type="button" class="dchip' + (d === S.compDate ? ' on' : '') + '" data-cdate="' + esc(d) + '">' +
+        esc(dShort(d) + ' ' + dowOf(d)) + (hs ? '<span class="hol">·' + esc(hs) + '</span>' : '') + '</button>';
+    }).join('');
+    if (!S.showAll && extra.length){
+      html += '<button type="button" class="dchip more" id="compMoreDates">+' + extra.length + '일 더보기</button>';
+    }
+    $('#compDateChips').innerHTML = html;
+  }
+
+  function cellsHtml(slots, closedCls){
+    var out = '';
+    for (var i = 0; i < 30; i++){
+      var v = slots ? slots[i] : null;
+      if (v === 1) out += '<div class="tl-cell ' + closedCls + '"></div>';
+      else if (v === 0) out += '<div class="tl-cell"></div>';
+      else out += '<div class="tl-cell off"></div>';
+    }
+    return out;
+  }
+
+  function renderComp(){
+    var d = (D.comp.daily || {})[S.compDate] || (D.comp.daily || {})[compDates()[0]];
+    if (!d) return;
+    var holidayLabel = (D.meta.holidays || {})[d.date] || '';
+    $('#compHeroDate').textContent = Number(d.date.slice(0,4)) + '년 ' + Number(d.date.slice(5,7)) + '월 ' + Number(d.date.slice(8,10)) + '일 (' + d.dow + (holidayLabel ? ' · ' + holidayLabel : '') + ')';
+    var sm = d.summary || {};
+    var our = d.our || {};
+    $('#compStatOur').textContent = pctInt(our.occupancy_pct);
+    $('#compStatOurSub').textContent = (our.closed_slots || 0) + ' / ' + (our.total_slots || 30) + '슬롯 마감';
+    $('#compStatAvg').textContent = pctInt(sm.competitor_avg_pct);
+    if (sm.top_room){
+      $('#compStatAvgSub').textContent = '최고 ' + roomShort(sm.top_room.label) + ' ' + Math.round(sm.top_room.occupancy_pct) + '%';
+    } else {
+      $('#compStatAvgSub').textContent = '경쟁 데이터 없음';
+    }
+    if (sm.competitor_avg_pct === null || sm.competitor_avg_pct === undefined){
+      $('#compStatRank').textContent = '—';
+      $('#compStatRankSub').textContent = '경쟁 데이터 없음';
+    } else {
+      $('#compStatRank').textContent = sm.our_rank + '위 / ' + sm.total_rows + '룸';
+      var df = Number(sm.diff_pct || 0);
+      $('#compStatRankSub').textContent = '평균 대비 ' + (df > 0 ? '+' : '') + (Math.round(df * 10) / 10) + '%p';
+    }
+    renderCompChips();
+
+    // 타임라인
+    var hc = $('#compHourCells');
+    if (hc && !hc.innerHTML){
+      var hs = '';
+      for (var h = 9; h <= 23; h++) hs += '<span>' + h + '</span>';
+      hc.innerHTML = hs;
+    }
+    var roomMeta = {};
+    (D.comp.rooms || []).forEach(function(r){ roomMeta[r.id] = r; });
+    var tl = '';
+    tl += '<div class="tl-row ours tl-grid">' +
+      '<div class="tl-name"><div class="tl-title">더키즈랩 당진점</div>' +
+      '<div class="tl-sub">수청동 · ' + (our.closed_slots || 0) + '/' + (our.total_slots || 30) + '슬롯 마감 · ' + num(our.bookings) + '건 · ' + esc(fmtWon(our.revenue)) + '</div></div>' +
+      '<div class="tl-cells">' + cellsHtml(our.slots, 'oursclosed') + '</div>' +
+      '<div class="tl-occ">' + esc(pctInt(our.occupancy_pct)) + '</div>' +
+    '</div>';
+    (d.rooms || []).forEach(function(r){
+      var meta = roomMeta[r.id] || {};
+      var label = meta.label || r.id;
+      var sub = (meta.area || '') + ' · ' + dShort(d.date);
+      if (!r.has_data) sub += ' 데이터 없음';
+      else sub += (r.source === 'final' ? ' 확정' : ' 실제 조회');
+      tl += '<div class="tl-row tl-grid">' +
+        '<div class="tl-name"><div class="tl-title">' + esc(label) + '</div><div class="tl-sub">' + esc(sub) + '</div></div>' +
+        '<div class="tl-cells">' + cellsHtml(r.slots, 'closed') + '</div>' +
+        '<div class="tl-occ' + (r.has_data ? '' : ' na') + '">' + (r.has_data ? esc(pctInt(r.occupancy_pct)) : '—') + '</div>' +
+      '</div>';
+    });
+    $('#compTimeline').innerHTML = tl;
+    $('#compTimelineSub').textContent = dShort(d.date) + ' (' + d.dow + ') · 슬롯 30개(09:00~23:30)';
+
+    // 요금·쿠폰·마감 비교표
+    var md = dShort(d.date);
+    $('#compCostSub').textContent = md + ' 기준 · 표를 옆으로 밀면 쿠폰까지 보여';
+    var roomDay = {};
+    (d.rooms || []).forEach(function(r){ roomDay[r.id] = r; });
+    var th = '<thead><tr><th>업체명</th><th>평일 (30분)</th><th>주말 (30분)</th><th>' + esc(md) + ' 마감</th><th>진행 쿠폰 / 비고</th></tr></thead><tbody>';
+    th += '<tr class="ours">' +
+      '<td>★ 더키즈랩 당진점 (우리)</td>' +
+      '<td class="num">' + esc(fmtWon(D.meta.prices.weekday)) + '</td>' +
+      '<td class="num">' + esc(fmtWon(D.meta.prices.weekend)) + '</td>' +
+      '<td class="num">' + esc(pctInt(our.occupancy_pct)) + ' (' + esc(hoursOf(our.closed_slots)) + ')</td>' +
+      '<td><span class="cp-area">수청동 · 기준</span></td>' +
+    '</tr>';
+    (D.comp.rooms || []).forEach(function(rm){
+      var rd = roomDay[rm.id] || { has_data: false };
+      var wp = rm.weekday_price ? fmtWon(rm.weekday_price) : '확인 예정';
+      var ep = rm.weekend_price ? fmtWon(rm.weekend_price) : '확인 예정';
+      var closedTxt = rd.has_data ? (pctInt(rd.occupancy_pct) + ' (' + hoursOf(rd.closed_slots) + ')') : '—';
+      var cp = rm.coupon_text
+        ? '<span class="cp-txt">' + esc(rm.coupon_text) + '</span> <span class="cp-area">· ' + esc(rm.area || '') + '</span>'
+        : '<span class="cp-area">' + esc(rm.area || '') + ' · 쿠폰 없음</span>';
+      th += '<tr>' +
+        '<td>' + esc(rm.label) + '</td>' +
+        '<td class="num">' + esc(wp) + '</td>' +
+        '<td class="num">' + esc(ep) + '</td>' +
+        '<td class="num' + (rd.has_data ? '' : ' emp') + '">' + esc(closedTxt) + '</td>' +
+        '<td>' + cp + '</td>' +
+      '</tr>';
+    });
+    $('#compCostTable').innerHTML = th + '</tbody>';
+
+    // 향후 7일 가동률
+    var list = [];
+    for (var i = 0; i < 7; i++){
+      var ds = addDays(D.meta.today, i);
+      var dd = (D.comp.daily || {})[ds];
+      if (!dd) continue;
+      var pcts = (dd.rooms || []).filter(function(r){ return r.has_data; }).map(function(r){ return Number(r.occupancy_pct) || 0; });
+      var avg = pcts.length ? Math.round((pcts.reduce(function(a,b){ return a + b; }, 0) / pcts.length) * 10) / 10 : null;
+      list.push({ date: ds, dow: dd.dow, holiday: dd.holiday, our_pct: Number(dd.our.occupancy_pct) || 0, comp_avg_pct: avg });
+    }
+    $('#compBars7').innerHTML = list.map(function(it){
+      var oh = Math.max(4, Math.round(it.our_pct / 100 * 96));
+      var hasC = it.comp_avg_pct !== null && it.comp_avg_pct !== undefined;
+      var ch = hasC ? Math.max(4, Math.round(it.comp_avg_pct / 100 * 96)) : 0;
+      var cval = hasC ? Math.round(it.comp_avg_pct) + '%' : '—';
+      var hs = holShort(it.date);
+      var lbl = dShort(it.date) + ' ' + it.dow + (it.holiday ? '*' : '');
+      return '<button type="button" class="b7col' + (it.date === S.compDate ? ' on' : '') + '" data-cdate="' + esc(it.date) + '">' +
+        '<div class="b7-vals">' + Math.round(it.our_pct) + '% / ' + cval + '</div>' +
+        '<div class="b7-pair">' +
+          '<div class="b7-bar ours' + (it.our_pct <= 0 ? ' zero' : '') + '" style="height:' + oh + 'px;"></div>' +
+          '<div class="b7-bar comp' + (!hasC || it.comp_avg_pct <= 0 ? ' zero' : '') + '" style="height:' + Math.max(4, ch) + 'px;"></div>' +
+        '</div>' +
+        '<div class="b7-lbl">' + esc(lbl) + '</div>' +
+        '<div class="b7-dow">' + (hs ? esc(hs) : '&nbsp;') + '</div>' +
+      '</button>';
+    }).join('');
+  }
+
+  // ── 월별 실적 ─────────────────────────────────────────────────────────
+  function monthTabsHtml(){
+    var yms = Object.keys(D.monthly || {}).sort();
+    return yms.map(function(ym){
+      var m = D.monthly[ym];
+      return '<button type="button" class="dchip' + (ym === S.month ? ' on' : '') + '" data-mym="' + esc(ym) + '">' +
+        esc(m.label + ' (' + m.status_suffix + ')') + '</button>';
+    }).join('');
+  }
+
+  function monthChartHtml(m, metric){
+    var compare = m.our_compare_period || m.our || {};
+    var rows = [{
+      id: 'our', label: D.meta.store, area: '우리 · 실제', ours: true, open: true,
+      pct: Number(compare.occupancy_pct) || 0, money: Number(compare.revenue) || 0
+    }];
+    (m.competitors || []).forEach(function(c){
+      rows.push({
+        id: c.id, label: c.label, area: c.area || '', ours: false,
+        open: !!(c.is_open || c.combined_days > 0),
+        pct: Number(c.combined_occupancy_pct) || 0, money: Number(c.combined_est_revenue) || 0
+      });
+    });
+    var open = rows.filter(function(r){ return r.open; });
+    var off = rows.filter(function(r){ return !r.open; });
+    var key = (metric === 'money') ? 'money' : 'pct';
+    open.sort(function(a, b){ return (b[key] - a[key]) || (a.ours ? -1 : 1); });
+    var maxV = 1;
+    open.forEach(function(r){ if (r[key] > maxV) maxV = r[key]; });
+
+    var h = '';
+    open.forEach(function(r){
+      var v = r[key];
+      var w = (key === 'pct') ? Math.max(2, Math.min(100, v)) : Math.max(2, Math.round(v / maxV * 100));
+      var main = (key === 'pct') ? pct1(r.pct) : fmtWon(r.money);
+      var sub = (key === 'pct') ? fmtWon(r.money) : pct1(r.pct);
+      h += '<div class="bc-row' + (r.ours ? ' ours' : '') + '">' +
+        '<div class="bc-head"><span class="bc-name">' + (r.ours ? '★ ' : '') + esc(r.label) +
+          '<span class="bc-area">' + esc(r.area) + '</span></span>' +
+          '<span class="bc-val"><b>' + esc(main) + '</b><small>' + esc(sub) + '</small></span></div>' +
+        '<div class="bc-track"><div class="bc-fill" style="width:' + w + '%;"></div></div>' +
+      '</div>';
+    });
+    off.forEach(function(r){
+      h += '<div class="bc-row off">' +
+        '<div class="bc-head"><span class="bc-name">' + esc(r.label) + '<span class="bc-area">' + esc(r.area) + '</span></span>' +
+        '<span class="bc-val"><b>—</b><small>미오픈</small></span></div>' +
+        '<div class="bc-track off"><span>예약창 미오픈</span></div>' +
+      '</div>';
+    });
+
+    var note = (metric === 'money')
+      ? '우리 매장은 실제 매출, 경쟁 6룸은 추정 매출(마감 슬롯 × 공개 30분 단가 · 쿠폰 미차감).'
+      : '가동률 = 마감 슬롯 ÷ 수집 슬롯(30분). 위 버튼으로 가동률 % ↔ 추정 매출을 바꿔 볼 수 있어.';
+    return '<div class="card">' +
+      '<div class="card-hd"><div class="card-title">📊 업체별 월별 비교</div>' +
+        '<div class="seg" role="group" aria-label="지표 선택">' +
+          '<button type="button" class="seg-btn' + (metric !== 'money' ? ' on' : '') + '" data-metric="pct">가동률 %</button>' +
+          '<button type="button" class="seg-btn' + (metric === 'money' ? ' on' : '') + '" data-metric="money">추정 매출</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-legend">' +
+        '<span class="lg"><i class="sw-ours"></i>우리 매장 (실제)</span>' +
+        '<span class="lg"><i class="sw-amber"></i>경쟁 6룸 (추정)</span>' +
+        '<span class="lg"><i class="sw-off"></i>예약창 미오픈</span>' +
+      '</div>' +
+      '<div class="bc-rows">' + h + '</div>' +
+      '<div class="bc-note">' + esc(note) +
+        (m.month_type === 'future' ? ' 2027년 1월 경쟁 수치는 현재 예약 기준.' : '') + '</div>' +
+    '</div>';
+  }
+
+  function renderMonthly(){
+    $('#monthTabs').innerHTML = monthTabsHtml();
+    var m = (D.monthly || {})[S.month];
+    var box = $('#monthlyBody');
+    if (!m){ box.innerHTML = '<div class="card"><div class="day-empty">월별 실적 데이터가 없어.</div></div>'; return; }
+    var our = m.our || {};
+    var sm = m.summary || {};
+    var isFuture = m.month_type === 'future';
+    var isCurrent = m.month_type === 'current';
+    var ymLabel = m.label;
+    var compare = m.our_compare_period || our || {};
+    var periodLabel = (compare.from && compare.to) ? (dShort(compare.from) + (compare.to !== compare.from ? '~' + dShort(compare.to) : '')) : '';
+    var html = '';
+    if (isFuture){
+      html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>현재 예약된 슬롯 기준</b>이야. 예약창이 아직 안 열린 룸은 <b>예약창 미오픈</b>으로 표시하고 평균·매출 합에서 빼. ' + esc(m.tracking_start || '') + '부터 누적 시작.</div>';
+    } else if (isCurrent){
+      html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>확정(매일 23:40 마감 확정) + 예약(남은 날 현재 예약)</b>을 합산했어. ' + esc(m.tracking_start || '') + '부터 누적 시작이라 이번 달 확정 일수는 ' + (sm.final_days || 0) + '일이야.</div>';
+    } else {
+      html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>확정 실적</b>(' + (sm.final_days || 0) + '일) 기준이야.</div>';
+    }
+    var openN = sm.rooms_open || 0;
+    var avgTxt = (sm.competitor_avg_pct === null || sm.competitor_avg_pct === undefined) ? '—' : pct1(sm.competitor_avg_pct);
+    html += '<div class="mstat-grid">';
+    html += '<div class="mstat cur"><div class="mstat-l">우리 매장 가동률</div><div class="mstat-v">' + esc(pct1(compare.occupancy_pct)) + '</div><div class="mstat-s">' +
+      esc(periodLabel) + (periodLabel ? ' · ' : '') + esc(ymLabel) + ' 전체 ' + (our.days_counted || 0) + '일 기준 ' + esc(pct1(our.occupancy_pct)) + '</div></div>';
+    html += '<div class="mstat"><div class="mstat-l">경쟁 오픈 ' + openN + '룸 평균 가동률</div><div class="mstat-v">' + esc(avgTxt) + '</div><div class="mstat-s">' +
+      (isFuture ? '예약 기준' : '확정+예약 합산') + (periodLabel ? ' · ' + esc(periodLabel) : '') + (sm.rooms_unopened ? ' · 미오픈 ' + sm.rooms_unopened + '룸' : '') + '</div></div>';
+    html += '<div class="mstat cur"><div class="mstat-l">우리 실제 매출</div><div class="mstat-v">' + esc(fmtWon(compare.revenue)) + '</div><div class="mstat-s">' +
+      esc(periodLabel) + (periodLabel ? ' · ' : '') + (isFuture ? '확정 예약 ' + (compare.bookings || 0) + '건' : esc(ymLabel) + ' 전체 ' + esc(fmtWon(our.revenue)) + ' · ' + (our.bookings || 0) + '건') + '</div></div>';
+    var revSub = isFuture ? ('예약 ' + fmtWon(sm.competitor_forecast_revenue || 0))
+      : ('확정 ' + fmtWon(sm.competitor_final_revenue || 0) + ' + 예약 ' + fmtWon(sm.competitor_forecast_revenue || 0));
+    html += '<div class="mstat"><div class="mstat-l">경쟁 추정 매출 합</div><div class="mstat-v">' + (sm.competitor_days ? esc(fmtWon(sm.competitor_est_revenue)) : '—') + '</div><div class="mstat-s">' + esc(revSub) + '</div></div>';
+    html += '</div>';
+
+    // 업체별 월별 비교 막대그래프 (우리 + 경쟁 6룸 = 7막대)
+    html += monthChartHtml(m, S.metric);
+
+    // 룸별 카드
+    var rows = '';
+    rows += '<div class="mroom ours">' +
+      '<div class="mroom-top"><div class="mroom-name">★ 더키즈랩 당진점 <span class="mroom-area">우리 · 실제</span></div>' +
+      '<div class="mroom-pct">' + esc(pct1(compare.occupancy_pct)) + '</div></div>' +
+      '<div class="mroom-badges">' +
+        '<span class="mbadge two">' + (isFuture ? '확정 예약 ' : '확정 ') + (compare.bookings || 0) + '건</span>' +
+        '<span class="mroom-rev">' + esc(fmtWon(compare.revenue)) + '</span>' +
+      '</div>' +
+      '<div class="mroom-sub">' + esc(periodLabel) + ' · 마감 ' + (compare.closed_slots || 0) + '/' + (compare.total_slots || 0) + '슬롯' +
+        (isFuture ? '' : ' · ' + esc(ymLabel) + ' 전체: ' + esc(fmtWon(our.revenue)) + ' · ' + (our.bookings || 0) + '건 · ' + esc(pct1(our.occupancy_pct))) +
+      '</div></div>';
+
+    (m.competitors || []).forEach(function(c){
+      var ms = c.month_status || {};
+      if (!c.is_open && !c.combined_days){
+        rows += '<div class="mroom off">' +
+          '<div class="mroom-top"><div class="mroom-name">' + esc(c.label) + ' <span class="mroom-area">' + esc(c.area || '') + '</span></div>' +
+          '<span class="mbadge off">예약창 미오픈</span></div>' +
+          '<div class="mroom-sub">' + esc(ms.note || '예약창 미오픈') + '</div></div>';
+        return;
+      }
+      var badge, sub;
+      if (isFuture){
+        var od = ms.open_days || c.forecast_days || 0;
+        var dim = ms.days_in_month || 0;
+        badge = '<span class="mbadge fc">예약 ' + (c.forecast_days || 0) + '일' + (dim && od && od < dim ? ' · 창 ' + od + '/' + dim + '일' : '') + '</span>';
+        sub = '마감 ' + (c.combined_closed || 0) + '/' + (c.combined_total || 0) + '슬롯';
+      } else if (isCurrent){
+        badge = '<span class="mbadge two">확정 ' + (c.final_days || 0) + '일 + 예약 ' + (c.forecast_days || 0) + '일</span>';
+        sub = '확정 ' + fmtWon(c.final_est_revenue) + ' (' + (c.final_days || 0) + '일) · 예약 ' + fmtWon(c.forecast_est_revenue) + ' (' + (c.forecast_days || 0) + '일) · 마감 ' + (c.combined_closed || 0) + '/' + (c.combined_total || 0) + '슬롯';
+      } else {
+        badge = '<span class="mbadge fin">확정 ' + (c.final_days || 0) + '일</span>';
+        sub = '확정 ' + fmtWon(c.final_est_revenue) + ' · 마감 ' + (c.combined_closed || 0) + '/' + (c.combined_total || 0) + '슬롯';
+      }
+      var rangeTxt = '';
+      if (c.final_from && c.final_to) rangeTxt = dShort(c.final_from) + (c.final_to !== c.final_from ? '~' + dShort(c.final_to) : '');
+      if (c.forecast_from && c.forecast_to){
+        var fr = dShort(c.forecast_from) + (c.forecast_to !== c.forecast_from ? '~' + dShort(c.forecast_to) : '');
+        rangeTxt = rangeTxt ? (rangeTxt + ' · ' + fr) : fr;
+      }
+      if (rangeTxt) sub += ' · ' + rangeTxt;
+      if (ms.note && ms.note.indexOf('부분') >= 0) sub += ' · ' + ms.note;
+      rows += '<div class="mroom">' +
+        '<div class="mroom-top"><div class="mroom-name">' + esc(c.label) + ' <span class="mroom-area">' + esc(c.area || '') + '</span></div>' +
+        '<div class="mroom-pct">' + esc(pct1(c.combined_occupancy_pct)) + '</div></div>' +
+        '<div class="mroom-badges">' + badge + '<span class="mroom-rev">' + esc(fmtWon(c.combined_est_revenue)) + (isFuture ? ' 추정' : ' <span class="cp-area">추정</span>') + '</span></div>' +
+        '<div class="mroom-sub">' + esc(sub) + '</div></div>';
+    });
+    html += '<div class="mroom-list">' + rows + '</div>';
+    if (!sm.competitor_days && !sm.rooms_unopened){
+      html += '<div class="day-empty" style="text-align:center;padding:12px 6px;">이 달은 아직 경쟁업체 예약 데이터가 없어. 매일 09:00 · 23:40 자동 수집이 돌면서 채워져.</div>';
+    }
+    html += '<div class="foot-note">※ 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 마감 슬롯 × 공개 30분 단가(평일/주말) 추정이라 쿠폰 할인·수동 마감은 미차감. 예약은 수집 시점 공개 현황 기준이라 취소·변경될 수 있어.</div>';
+    box.innerHTML = html;
+  }
+
+  // ── 이벤트 바인딩 ────────────────────────────────────────────────────
+  function bind(){
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+      b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+    });
+
+    $('#compDateChips').addEventListener('click', function(e){
+      var b = e.target.closest('[data-cdate]');
+      if (b){
+        S.compDate = b.getAttribute('data-cdate');
+        renderComp();
+        return;
+      }
+      if (e.target.closest('#compMoreDates')){
+        S.showAll = true;
+        renderCompChips();
+      }
+    });
+
+    $('#compBars7').addEventListener('click', function(e){
+      var b = e.target.closest('[data-cdate]');
+      if (!b) return;
+      var ds = b.getAttribute('data-cdate');
+      if ((D.comp.daily || {})[ds]){
+        S.compDate = ds;
+        renderComp();
+      }
+    });
+
+    $('#revChartBars').addEventListener('click', function(e){
+      var b = e.target.closest('[data-ym]');
+      if (!b) return;
+      var ym = b.getAttribute('data-ym');
+      var m = monthOf(ym);
+      if (m) toast(ym.replace('-', '년 ') + '월: ' + fmtWon(m.revenue) + ' (' + num(m.bookings) + '건)' + (m.source === 'historical' ? ' · 과거 집계' : ''));
+    });
+
+    $('#monthTabs').addEventListener('click', function(e){
+      var b = e.target.closest('[data-mym]');
+      if (b && b.getAttribute('data-mym') !== S.month){
+        S.month = b.getAttribute('data-mym');
+        renderMonthly();
+      }
+    });
+
+    $('#monthlyBody').addEventListener('click', function(e){
+      var b = e.target.closest('[data-metric]');
+      if (b && b.getAttribute('data-metric') !== S.metric){
+        S.metric = b.getAttribute('data-metric');
+        renderMonthly();
+      }
+    });
+  }
+
+  function init(){
+    fetch('kidslab-data.json', { cache: 'no-store' }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(data){
+      D = data;
+      S.compDate = D.meta.today;
+      S.month = D.meta.current_ym;
+      if (!(D.comp.daily || {})[S.compDate]){
+        var all = Object.keys(D.comp.daily || {}).sort();
+        if (all.length) S.compDate = all[0];
+      }
+      renderHeader();
+      renderHome();
+      renderComp();
+      renderMonthly();
+      bind();
+      $('#main').classList.add('ready');
+    }).catch(function(err){
+      var lb = $('#loadingBox');
+      if (lb){
+        lb.className = 'err-box';
+        lb.textContent = '데이터(kidslab-data.json)를 불러오지 못했어: ' + (err && err.message ? err.message : err);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
