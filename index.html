@@ -123,6 +123,9 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .dchip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:36px;}
 .dchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 8px rgba(31,122,92,.22);}
 .dchip.more{background:var(--brand-soft);border-color:rgba(31,122,92,.3);color:var(--brand);}
+.dchip.past{border-style:dashed;}
+.dchip .fin-tag{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:6px;background:#fff3c4;color:#92400e;font-size:10px;font-weight:800;}
+.dchip.on .fin-tag{background:rgba(255,255,255,.24);color:#fff;}
 .dchip .hol{color:#b45309;font-weight:800;}
 .dchip.on .hol{color:#fde68a;}
 
@@ -482,7 +485,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   </main>
 
   <footer class="foot" id="foot">
-    <b>출처</b> · 더키즈랩 당진점 매장 관리 데이터 자동 집계(매일 09:00 · 23:40 KST 수집). 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 네이버 예약 공개 현황(마감 슬롯 × 공개 30분 단가) 기반 추정이라 쿠폰 할인·수동 마감은 미차감. 고객 개인정보(성명·연락처·메모)는 포함하지 않아.
+    <b>출처</b> · 더키즈랩 당진점 매장 관리 데이터 자동 집계(매일 09:00 KST 수집). 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 네이버 예약 공개 현황(마감 슬롯 × 공개 30분 단가) 기반 추정이라 쿠폰 할인·수동 마감은 미차감. 고객 개인정보(성명·연락처·메모)는 포함하지 않아.
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -829,10 +832,14 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     var extra = all.filter(function(d){ return d.slice(0, 7) !== D.meta.current_ym; });
     var shown = S.showAll ? base.concat(extra) : base.slice();
     if (S.compDate && shown.indexOf(S.compDate) < 0) shown.push(S.compDate);
+    var finDates = D.comp.final_dates || [];
     var html = shown.map(function(d){
       var hs = holShort(d);
-      return '<button type="button" class="dchip' + (d === S.compDate ? ' on' : '') + '" data-cdate="' + esc(d) + '">' +
-        esc(dShort(d) + ' ' + dowOf(d)) + (hs ? '<span class="hol">·' + esc(hs) + '</span>' : '') + '</button>';
+      var isFin = finDates.indexOf(d) >= 0;
+      var cls = 'dchip' + (d === S.compDate ? ' on' : '') + (d < D.meta.today ? ' past' : '') + (isFin ? ' fin' : '');
+      return '<button type="button" class="' + cls + '" data-cdate="' + esc(d) + '">' +
+        esc(dShort(d) + ' ' + dowOf(d)) + (hs ? '<span class="hol">·' + esc(hs) + '</span>' : '') +
+        (isFin ? '<span class="fin-tag">확정</span>' : '') + '</button>';
     }).join('');
     if (!S.showAll && extra.length){
       html += '<button type="button" class="dchip more" id="compMoreDates">+' + extra.length + '일 더보기</button>';
@@ -1055,7 +1062,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     if (isFuture){
       html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>현재 예약된 슬롯 기준</b>이야. 예약창이 아직 안 열린 룸은 <b>예약창 미오픈</b>으로 표시하고 평균·매출 합에서 빼. ' + esc(m.tracking_start || '') + '부터 누적 시작.</div>';
     } else if (isCurrent){
-      html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>확정(매일 23:40 마감 확정) + 예약(남은 날 현재 예약)</b>을 합산했어. ' + esc(m.tracking_start || '') + '부터 누적 시작이라 이번 달 확정 일수는 ' + (sm.final_days || 0) + '일이야.</div>';
+      html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>확정(매일 09:00 당일 확정) + 예약(남은 날 현재 예약)</b>을 합산했어. ' + esc(m.tracking_start || '') + '부터 누적 시작이라 이번 달 확정 일수는 ' + (sm.final_days || 0) + '일이야.</div>';
     } else {
       html += '<div class="note-box">📅 ' + esc(ymLabel) + '은 <b>확정 실적</b>(' + (sm.final_days || 0) + '일) 기준이야.</div>';
     }
@@ -1127,7 +1134,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     });
     html += '<div class="mroom-list">' + rows + '</div>';
     if (!sm.competitor_days && !sm.rooms_unopened){
-      html += '<div class="day-empty" style="text-align:center;padding:12px 6px;">이 달은 아직 경쟁업체 예약 데이터가 없어. 매일 09:00 · 23:40 자동 수집이 돌면서 채워져.</div>';
+      html += '<div class="day-empty" style="text-align:center;padding:12px 6px;">이 달은 아직 경쟁업체 예약 데이터가 없어. 매일 09:00 자동 수집이 돌면서 채워져.</div>';
     }
     html += '<div class="foot-note">※ 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 마감 슬롯 × 공개 30분 단가(평일/주말) 추정이라 쿠폰 할인·수동 마감은 미차감. 예약은 수집 시점 공개 현황 기준이라 취소·변경될 수 있어.</div>';
     box.innerHTML = html;
