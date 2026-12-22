@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>더키즈랩 당진점 · 조회용 대시보드</title>
+<title>더키즈랩 당진점 · 매장 대시보드</title>
 <style>
 :root{
   --bg:#f5f3ed;
@@ -40,18 +40,17 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .brand-sub{font-size:12px;color:var(--muted);margin-top:1px;}
 .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
 .badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;white-space:nowrap;}
-.badge.ro{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(31,122,92,.3);}
 .badge.upd{background:#fff;color:var(--ink);border:1px solid var(--line);}
-.notice{background:var(--amber-soft);border:1px solid #fde68a;border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.5;color:#78350f;font-weight:600;}
-.notice b{color:#92400e;}
 
 /* tabs */
-.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
-  background:rgba(245,243,237,.94);backdrop-filter:blur(8px);padding:9px 14px 8px;border-bottom:1px solid var(--line);}
-.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:13px;padding:10px 6px;font-size:13.5px;font-weight:800;
-  font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;white-space:nowrap;}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+  background:rgba(245,243,237,.94);backdrop-filter:blur(8px);padding:9px 12px 8px;border-bottom:1px solid var(--line);}
+.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:13px;padding:7px 3px;font-size:11.5px;font-weight:800;
+  font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;white-space:nowrap;min-width:0;line-height:1.15;}
 .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 9px rgba(31,122,92,.24);}
-.tab .ti{font-size:15px;}
+.tab .ti{font-size:16px;line-height:1.1;}
+.tab .tl{overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+@media (min-width:560px){.tab{flex-direction:row;gap:6px;font-size:13.5px;min-height:46px;}.tab .ti{font-size:15px;}}
 
 .main{flex:1 1 auto;padding:13px 14px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px;}
 .panel{display:none;flex-direction:column;gap:13px;}
@@ -237,6 +236,74 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .bc-row.off .bc-val b{color:var(--muted);}
 .bc-note{font-size:11px;color:var(--muted);line-height:1.55;padding-top:9px;}
 
+/* home timeline / calendar / IoT */
+.link-btn{border:1px solid rgba(31,122,92,.3);background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;min-height:32px;}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:800;white-space:nowrap;line-height:1.3;}
+.tag.naver{background:var(--naver-bg);color:var(--naver-ink);}
+.tag.review{background:#ede9fe;color:#5b21b6;}
+.tag.cash{background:#dcfce7;color:#166534;}
+.tag.block{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #fde68a;}
+.ev-list{display:flex;flex-direction:column;gap:7px;}
+.ev-row{display:flex;align-items:center;gap:9px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0;}
+.ev-time{font-size:12.5px;font-weight:800;white-space:nowrap;color:var(--ink);min-width:86px;letter-spacing:-.01em;}
+.ev-info{flex:1 1 auto;min-width:0;}
+.ev-amt{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev-noamt{color:var(--muted);font-weight:600;font-size:12px;}
+.ev-row .tag{flex:0 0 auto;}
+@media (max-width:400px){.ev-row{gap:7px;padding:8px 8px;}.ev-time{font-size:11.5px;min-width:78px;}}
+
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.cal-nav{display:flex;align-items:center;gap:6px;}
+.cnav-btn{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:11px;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;font-family:inherit;}
+.cnav-btn:disabled{opacity:.32;cursor:default;}
+.cal-ym{font-size:17px;font-weight:800;letter-spacing:-.02em;min-width:98px;text-align:center;}
+.cal-today-btn{border:1px solid rgba(31,122,92,.35);background:var(--brand-soft);color:var(--brand);border-radius:11px;padding:8px 13px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;min-height:40px;}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px;}
+.cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 4px;font-size:11px;font-weight:800;color:var(--muted);text-align:center;}
+.cal-dow span:first-child{color:#dc2626;}
+.cal-dow span:last-child{color:#2563eb;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.cal-day{min-height:62px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px 3px;display:flex;flex-direction:column;gap:2px;font-family:inherit;color:inherit;cursor:pointer;text-align:left;min-width:0;overflow:hidden;}
+.cal-day.empty{border:0;background:transparent;cursor:default;}
+.cal-day.has{background:var(--soft);}
+.cal-day.today{border-color:var(--brand);}
+.cal-day.on{background:var(--brand-soft);border-color:var(--brand);box-shadow:inset 0 0 0 1px rgba(31,122,92,.35);}
+.cal-num{font-size:12px;font-weight:800;line-height:1.15;display:flex;align-items:center;justify-content:space-between;gap:2px;min-width:0;}
+.cal-num.sun{color:#dc2626;}
+.cal-num.sat{color:#2563eb;}
+.cal-hol{font-style:normal;font-size:8px;color:var(--amber-ink);font-weight:800;white-space:nowrap;overflow:hidden;}
+.cal-meta{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.cal-cnt{font-size:9.5px;font-weight:800;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;}
+.cal-rev{font-size:8.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;}
+.cal-blk{font-size:8px;font-weight:800;color:var(--amber-ink);background:var(--amber-soft);border:1px solid #fde68a;border-radius:4px;padding:0 2px;white-space:nowrap;align-self:flex-start;line-height:1.4;}
+@media (min-width:560px){.cal-day{min-height:78px;padding:6px 7px;gap:3px;}.cal-num{font-size:14px;}.cal-cnt{font-size:11px;}.cal-rev{font-size:10px;}.cal-blk{font-size:9.5px;padding:1px 4px;}.cal-hol{font-size:9.5px;}}
+
+.iot-group{margin-bottom:12px;}
+.iot-group:last-child{margin-bottom:0;}
+.iot-zone{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px 2px;display:flex;align-items:center;gap:5px;}
+.iot-zone span{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 6px;}
+.dev-list{display:flex;flex-direction:column;gap:6px;}
+.dev-row{display:flex;align-items:center;gap:9px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0;}
+.dev-ico{font-size:18px;width:24px;text-align:center;flex:0 0 auto;}
+.dev-info{flex:1 1 auto;min-width:0;}
+.dev-label{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;}
+.dev-sub{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dev-badges{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto;}
+.dev-state{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;}
+.dev-state.on{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(31,122,92,.3);}
+.dev-state.off{background:#eef1f5;color:#64748b;border:1px solid var(--line);}
+.dev-state.warn{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #fde68a;}
+.dev-online{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.dev-online.on{color:var(--brand);}
+.rule-lbl{font-size:13px;font-weight:800;line-height:1.3;}
+.rule-desc{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4;}
+.op-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+@media (max-width:520px){.op-grid{grid-template-columns:1fr;}}
+.op-item{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;}
+.op-l{font-size:10.5px;color:var(--muted);font-weight:800;}
+.op-v{font-size:15.5px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.op-s{font-size:10.5px;color:var(--muted);margin-top:1px;}
+
 /* footer & toast */
 .foot{padding:4px 14px calc(18px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted);line-height:1.6;}
 .foot b{color:#475569;}
@@ -254,21 +321,21 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
         <div class="brand-badge" aria-hidden="true">🏪</div>
         <div>
           <div class="brand-name">더키즈랩 당진점</div>
-          <div class="brand-sub">조회 전용 웹 대시보드 · 당진 경쟁 5곳(6룸) 비교</div>
+          <div class="brand-sub">매장 운영 현황 · 당진 경쟁 5곳(6룸) 비교</div>
         </div>
       </div>
       <div class="badges">
-        <span class="badge ro">조회 전용</span>
         <span class="badge upd" id="updatedBadge">마지막 갱신 —</span>
       </div>
     </div>
-    <div class="notice">🔒 이 화면은 <b>조회 전용</b>이야. <b>예약 차단·IoT 제어는 피클 미니앱에서</b> 해줘. 고객 개인정보(성명·연락처·메모)는 포함하지 않아.</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="대시보드 탭">
-    <button class="tab on" data-tab="home" role="tab" aria-selected="true"><span class="ti">📒</span>매장 요약</button>
-    <button class="tab" data-tab="comp" role="tab" aria-selected="false"><span class="ti">📊</span>경쟁 비교</button>
-    <button class="tab" data-tab="monthly" role="tab" aria-selected="false"><span class="ti">📈</span>월별 실적</button>
+    <button class="tab on" data-tab="home" role="tab" aria-selected="true"><span class="ti">🏠</span><span class="tl">홈</span></button>
+    <button class="tab" data-tab="cal" role="tab" aria-selected="false"><span class="ti">📅</span><span class="tl">캘린더</span></button>
+    <button class="tab" data-tab="iot" role="tab" aria-selected="false"><span class="ti">🎛️</span><span class="tl">IoT</span></button>
+    <button class="tab" data-tab="comp" role="tab" aria-selected="false"><span class="ti">📊</span><span class="tl">경쟁 비교</span></button>
+    <button class="tab" data-tab="monthly" role="tab" aria-selected="false"><span class="ti">📈</span><span class="tl">월별 실적</span></button>
   </nav>
 
   <main class="main" id="main">
@@ -289,6 +356,10 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
           <div class="hstat"><div class="hstat-l">오늘 예약</div><div class="hstat-v" id="homeToday">–</div><div class="hstat-s" id="homeTodaySub">–</div></div>
         </div>
       </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">📋 오늘의 예약 타임라인</div><button type="button" class="link-btn" data-goto="cal">전체 캘린더 ▶</button></div>
+        <div class="ev-list" id="todayList"></div>
+      </div>
       <div class="rev-grid" id="revGrid"></div>
       <div class="card">
         <div class="card-hd"><div class="card-title">📊 역대 월별 매출</div><div class="card-sub" id="chartTotalSub"></div></div>
@@ -299,6 +370,61 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
       <div class="card">
         <div class="card-hd"><div class="card-title">📅 날짜별 예약 현황</div><div class="card-sub">오늘 ~ 이번 달 말 · 건수·매출·마감 슬롯만</div></div>
         <div id="ourDayList" class="day-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-cal" role="tabpanel">
+      <div class="card">
+        <div class="cal-top">
+          <div class="cal-nav">
+            <button type="button" class="cnav-btn" id="calPrev" aria-label="이전 달">◀</button>
+            <div class="cal-ym" id="calYm">—</div>
+            <button type="button" class="cnav-btn" id="calNext" aria-label="다음 달">▶</button>
+          </div>
+          <button type="button" class="cal-today-btn" id="calTodayBtn">오늘</button>
+        </div>
+        <div class="chip-row" id="calMonthChips"></div>
+        <div class="cal-legend">
+          <span class="tag naver">네이버 예약</span>
+          <span class="tag review">리뷰이벤트</span>
+          <span class="tag cash">현금 예약</span>
+          <span class="tag block">수동 차단</span>
+        </div>
+        <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title" id="calDetailTitle">📋 날짜 상세</div><div class="card-sub" id="calDetailSub"></div></div>
+        <div class="ev-list" id="calDetail"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-iot" role="tabpanel">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-date" id="iotHeroDate">매장 기기 현황</div>
+            <div class="hero-h">더키즈랩 당진점 IoT 기기</div>
+          </div>
+          <span class="hero-chip" id="iotHeroChip">—</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-l">등록 기기</div><div class="hstat-v" id="iotCount">–</div><div class="hstat-s" id="iotCountSub">–</div></div>
+          <div class="hstat"><div class="hstat-l">켜짐 · 잠김</div><div class="hstat-v" id="iotOn">–</div><div class="hstat-s">현재 상태</div></div>
+          <div class="hstat"><div class="hstat-l">SmartThings</div><div class="hstat-v" id="iotConn">–</div><div class="hstat-s" id="iotConnSub">–</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">🔌 매장 기기 목록</div><div class="card-sub" id="iotSub"></div></div>
+        <div id="iotGroups"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">⏱️ 예약 연동 자동화</div><div class="card-sub">시간표 기반</div></div>
+        <div class="ev-list" id="iotRules"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">ℹ️ 운영 안내</div><div class="card-sub">기본 운영 정보</div></div>
+        <div class="op-grid" id="iotInfo"></div>
       </div>
     </section>
 
@@ -356,7 +482,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   </main>
 
   <footer class="foot" id="foot">
-    <b>출처</b> · 더키즈랩 당진점 매장 관리 미니앱 자동 집계(매일 09:00 · 23:40 KST 수집). 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 네이버 예약 공개 현황(마감 슬롯 × 공개 30분 단가) 기반 추정이라 쿠폰 할인·수동 마감은 미차감. 이 페이지는 조회 전용이며 예약 차단·IoT 제어는 피클 미니앱에서만 할 수 있어.
+    <b>출처</b> · 더키즈랩 당진점 매장 관리 데이터 자동 집계(매일 09:00 · 23:40 KST 수집). 우리 매장은 실제 예약·결제 금액 기준, 경쟁업체는 네이버 예약 공개 현황(마감 슬롯 × 공개 30분 단가) 기반 추정이라 쿠폰 할인·수동 마감은 미차감. 고객 개인정보(성명·연락처·메모)는 포함하지 않아.
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -365,7 +491,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 (function(){
   'use strict';
   var D = null;
-  var S = { tab: 'home', compDate: null, month: null, metric: 'pct', showAll: false };
+  var S = { tab: 'home', compDate: null, month: null, metric: 'pct', showAll: false, calYm: null, calDate: null };
+  var EV_BY_DATE = null;
 
   function $(s){ return document.querySelector(s); }
   function esc(s){
@@ -398,6 +525,29 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     if (!h) return '';
     return String(h).split(' ')[0].replace('절', '');
   }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function eventIndex(){
+    if (EV_BY_DATE) return EV_BY_DATE;
+    EV_BY_DATE = {};
+    ((D.our && D.our.events) || []).forEach(function(e){
+      if (!EV_BY_DATE[e.date]) EV_BY_DATE[e.date] = [];
+      EV_BY_DATE[e.date].push(e);
+    });
+    return EV_BY_DATE;
+  }
+  function eventsFor(ds){ return eventIndex()[ds] || []; }
+  function eventsMonths(){
+    var set = {};
+    ((D.our && D.our.events) || []).forEach(function(e){ set[e.date.slice(0, 7)] = 1; });
+    return Object.keys(set).sort();
+  }
+  function evRowHtml(e){
+    return '<div class="ev-row">' +
+      '<div class="ev-time">' + esc(e.start) + '~' + esc(e.end) + '</div>' +
+      '<div class="ev-info"><div class="ev-amt">' + (Number(e.amount || 0) ? fmtWon(e.amount) : '<span class="ev-noamt">금액 없음</span>') + '</div></div>' +
+      '<span class="tag ' + esc(e.kind) + '">' + esc(e.label) + '</span>' +
+    '</div>';
+  }
   function toast(msg){
     var t = $('#toast');
     t.textContent = msg;
@@ -422,7 +572,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 
   // ── 헤더 ──────────────────────────────────────────────────────────────
   function renderHeader(){
-    $('#updatedBadge').textContent = '조회 전용 · 마지막 갱신 ' + D.meta.generated_kst + ' KST';
+    $('#updatedBadge').textContent = '마지막 갱신 ' + D.meta.generated_kst + ' KST';
     var lb = $('#loadingBox');
     if (lb) lb.style.display = 'none';
   }
@@ -448,6 +598,12 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     $('#homeCurOccSub').textContent = curMonthly ? (curMonthly.our.closed_slots + ' / ' + curMonthly.our.total_slots + ' 슬롯') : '—';
     $('#homeToday').textContent = Number(todayOur.bookings || 0) + '건';
     $('#homeTodaySub').textContent = fmtWon(todayOur.revenue) + ' · ' + pctInt(todayOur.occupancy_pct);
+
+    // 오늘의 예약 타임라인(비식별: 시간대·금액·구분)
+    var todayEvs = eventsFor(today);
+    $('#todayList').innerHTML = todayEvs.length
+      ? todayEvs.map(evRowHtml).join('')
+      : '<div class="day-empty" style="text-align:center;padding:14px 4px;">오늘 잡힌 예약이 아직 없어.</div>';
 
     // 전달/이번달/다음달 매출 카드
     function box(lbl, m, kindCls, cntLabel){
@@ -522,6 +678,146 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
         '</div>';
       }).join('');
     }
+  }
+
+  // ── 캘린더 ─────────────────────────────────────────────────────────
+  function ensureCalDate(){
+    var months = eventsMonths();
+    if (!S.calYm || months.indexOf(S.calYm) < 0){
+      S.calYm = months.indexOf(D.meta.current_ym) >= 0 ? D.meta.current_ym : (months[0] || D.meta.current_ym);
+    }
+    if (!S.calDate || S.calDate.slice(0, 7) !== S.calYm){
+      if (D.meta.today.slice(0, 7) === S.calYm){
+        S.calDate = D.meta.today;
+      } else {
+        var first = ((D.our && D.our.events) || []).filter(function(e){ return e.date.slice(0, 7) === S.calYm; })
+          .map(function(e){ return e.date; }).sort()[0];
+        S.calDate = first || (S.calYm + '-01');
+      }
+    }
+  }
+
+  function stepCalMonth(delta){
+    var months = eventsMonths();
+    var i = months.indexOf(S.calYm);
+    if (i < 0) return;
+    var ni = i + delta;
+    if (ni < 0 || ni >= months.length) return;
+    S.calYm = months[ni];
+    S.calDate = null;
+    renderCal();
+  }
+
+  function renderCal(){
+    var months = eventsMonths();
+    ensureCalDate();
+    $('#calMonthChips').innerHTML = months.map(function(ym){
+      return '<button type="button" class="dchip' + (ym === S.calYm ? ' on' : '') + '" data-calym="' + esc(ym) + '">' + esc(ym) + '</button>';
+    }).join('');
+    var idx = months.indexOf(S.calYm);
+    $('#calPrev').disabled = (idx <= 0);
+    $('#calNext').disabled = (idx < 0 || idx >= months.length - 1);
+
+    var y = Number(S.calYm.slice(0, 4)), mo = Number(S.calYm.slice(5, 7));
+    $('#calYm').textContent = y + '년 ' + mo + '월';
+    var startDow = new Date(y, mo - 1, 1).getDay();
+    var lastDay = new Date(y, mo, 0).getDate();
+    var html = '';
+    for (var i = 0; i < startDow; i++) html += '<div class="cal-day empty" aria-hidden="true"></div>';
+    for (var d = 1; d <= lastDay; d++){
+      var ds = S.calYm + '-' + pad2(d);
+      var evs = eventsFor(ds);
+      var cnt = 0, rev = 0, blk = false;
+      evs.forEach(function(e){
+        if (e.kind === 'block') blk = true; else cnt += 1;
+        rev += Number(e.amount || 0);
+      });
+      var dow = (startDow + d - 1) % 7;
+      var cls = 'cal-day' + (evs.length ? ' has' : '') + (ds === D.meta.today ? ' today' : '') + (ds === S.calDate ? ' on' : '');
+      var hol = holShort(ds);
+      var meta = '';
+      if (cnt) meta += '<span class="cal-cnt">' + cnt + '건</span>';
+      if (rev) meta += '<span class="cal-rev">' + esc(man(rev)) + '</span>';
+      if (blk) meta += '<span class="cal-blk">차단</span>';
+      html += '<button type="button" class="' + cls + '" data-caldate="' + esc(ds) + '" aria-pressed="' + (ds === S.calDate ? 'true' : 'false') + '">' +
+        '<span class="cal-num' + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : '')) + '"><span>' + d + '</span>' + (hol ? '<em class="cal-hol">' + esc(hol) + '</em>' : '') + '</span>' +
+        '<span class="cal-meta">' + meta + '</span>' +
+      '</button>';
+    }
+    $('#calGrid').innerHTML = html;
+    renderCalDetail();
+  }
+
+  function renderCalDetail(){
+    var ds = S.calDate;
+    if (!ds) return;
+    var evs = eventsFor(ds);
+    var rev = evs.reduce(function(a, e){ return a + Number(e.amount || 0); }, 0);
+    var p = ds.split('-');
+    $('#calDetailTitle').textContent = '📋 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + dowOf(ds) + ') 일정';
+    $('#calDetailSub').textContent = evs.length ? (evs.length + '건 · ' + fmtWon(rev)) : '0건';
+    $('#calDetail').innerHTML = evs.length
+      ? evs.map(evRowHtml).join('')
+      : '<div class="day-empty">이 날짜에 등록된 예약·차단이 없어.</div>';
+  }
+
+  // ── IoT ────────────────────────────────────────────────────────────────
+  var DTYPE_KO = { ac: '에어컨', light: '조명', switch: '스위치', lock: '도어락', sensor: '냉장고 센서' };
+
+  function devRowHtml(d){
+    var stateCls = (d.state === '켜짐' || d.state === '잠김') ? 'on' : (d.state === '열림' ? 'warn' : 'off');
+    var dtype = DTYPE_KO[d.dtype] || d.dtype || '기기';
+    var extra = (d.dtype === 'ac' && d.value !== undefined && d.value !== null) ? (' · 희망 ' + d.value + '℃') : '';
+    return '<div class="dev-row">' +
+      '<div class="dev-ico" aria-hidden="true">' + esc(d.icon || '') + '</div>' +
+      '<div class="dev-info"><div class="dev-label">' + esc(d.label) + '</div><div class="dev-sub">' + esc(dtype) + esc(extra) + '</div></div>' +
+      '<div class="dev-badges"><span class="dev-state ' + stateCls + '">' + esc(d.state) + '</span>' +
+      '<span class="dev-online' + (d.online ? ' on' : '') + '">' + (d.online ? '온라인' : '오프라인') + '</span></div>' +
+    '</div>';
+  }
+
+  function renderIot(){
+    var devs = (D.our && D.our.devices) || [];
+    var iot = (D.our && D.our.iot) || {};
+    var connected = !!iot.connected;
+    var onN = devs.filter(function(d){ return d.state === '켜짐' || d.state === '잠김'; }).length;
+    var order = [], groups = {};
+    devs.forEach(function(d){
+      var z = d.zone || '기타';
+      if (!groups[z]){ groups[z] = []; order.push(z); }
+      groups[z].push(d);
+    });
+    $('#iotHeroDate').textContent = '기준 ' + D.meta.generated_kst + ' KST';
+    $('#iotHeroChip').textContent = order.length + '개 구역 · ' + devs.length + '대';
+    $('#iotCount').textContent = devs.length + '대';
+    $('#iotCountSub').textContent = order.length + '개 구역';
+    $('#iotOn').textContent = onN + '대';
+    $('#iotConn').textContent = connected ? '연결됨' : '미연동';
+    $('#iotConnSub').textContent = connected ? 'SmartThings 실시간' : '기본 등록값 기준';
+    $('#iotSub').textContent = devs.length + '대 · 구역별';
+    $('#iotGroups').innerHTML = order.length ? order.map(function(z){
+      return '<div class="iot-group">' +
+        '<div class="iot-zone">' + esc(z) + ' <span>' + groups[z].length + '대</span></div>' +
+        '<div class="dev-list">' + groups[z].map(devRowHtml).join('') + '</div>' +
+      '</div>';
+    }).join('') : '<div class="day-empty">등록된 기기가 없어.</div>';
+
+    var rules = ((D.our && D.our.rules) || []).slice().sort(function(a, b){
+      var ord = { pre_open: 1, post_close: 2 };
+      return (ord[a.key] || 9) - (ord[b.key] || 9);
+    });
+    $('#iotRules').innerHTML = rules.length ? rules.map(function(r){
+      return '<div class="ev-row">' +
+        '<div class="ev-info"><div class="rule-lbl">' + esc(r.label) + '</div><div class="rule-desc">' + esc(r.desc) + '</div></div>' +
+        '<span class="dev-state ' + (r.enabled ? 'on' : 'off') + '">' + (r.enabled ? '사용 중' : '꺼짐') + '</span>' +
+      '</div>';
+    }).join('') : '<div class="day-empty">공개할 운영 규칙이 없어.</div>';
+
+    var h = D.meta.hours || {}, pr = D.meta.prices || {};
+    $('#iotInfo').innerHTML =
+      '<div class="op-item"><div class="op-l">운영 시간</div><div class="op-v">' + esc(h.open || '09:00') + ' ~ ' + esc(h.close || '24:00') + '</div><div class="op-s">' + (h.slot_minutes || 30) + '분 슬롯 · ' + (h.slot_count || 30) + '칸</div></div>' +
+      '<div class="op-item"><div class="op-l">평일 단가 (' + (h.slot_minutes || 30) + '분)</div><div class="op-v">' + fmtWon(pr.weekday || 0) + '</div><div class="op-s">주말·공휴일 제외</div></div>' +
+      '<div class="op-item"><div class="op-l">주말·공휴일 단가 (' + (h.slot_minutes || 30) + '분)</div><div class="op-v">' + fmtWon(pr.weekend || 0) + '</div><div class="op-s">성탄절·새해 첫날 포함</div></div>';
   }
 
   // ── 경쟁 비교 ─────────────────────────────────────────────────────────
@@ -843,6 +1139,34 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
       b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(b){
+      b.addEventListener('click', function(){ setTab(b.getAttribute('data-goto')); });
+    });
+
+    $('#calMonthChips').addEventListener('click', function(e){
+      var b = e.target.closest('[data-calym]');
+      if (b && b.getAttribute('data-calym') !== S.calYm){
+        S.calYm = b.getAttribute('data-calym');
+        S.calDate = null;
+        renderCal();
+      }
+    });
+    $('#calPrev').addEventListener('click', function(){ stepCalMonth(-1); });
+    $('#calNext').addEventListener('click', function(){ stepCalMonth(1); });
+    $('#calTodayBtn').addEventListener('click', function(){
+      S.calYm = D.meta.current_ym;
+      S.calDate = D.meta.today;
+      renderCal();
+    });
+    $('#calGrid').addEventListener('click', function(e){
+      var b = e.target.closest('[data-caldate]');
+      if (!b) return;
+      var ds = b.getAttribute('data-caldate');
+      if (ds === S.calDate) return;
+      S.calDate = ds;
+      renderCal();
+    });
+
     $('#compDateChips').addEventListener('click', function(e){
       var b = e.target.closest('[data-cdate]');
       if (b){
@@ -899,12 +1223,16 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
       D = data;
       S.compDate = D.meta.today;
       S.month = D.meta.current_ym;
+      S.calYm = D.meta.current_ym;
+      S.calDate = D.meta.today;
       if (!(D.comp.daily || {})[S.compDate]){
         var all = Object.keys(D.comp.daily || {}).sort();
         if (all.length) S.compDate = all[0];
       }
       renderHeader();
       renderHome();
+      renderCal();
+      renderIot();
       renderComp();
       renderMonthly();
       bind();
